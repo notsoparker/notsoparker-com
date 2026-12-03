@@ -1,0 +1,98 @@
+/*
+ * styles.css
+ *
+ * Design Principles:
+ *
+ * - Base Color: #303030 (Charcoal/Dark Base)
+ * - Maintenance: Highly robust using CSS custom properties.
+ * - Interactivity: Custom color and expansion on hover.
+ * - Aesthetic Goal: Sophisticated, distinct, and modern.
+ */
+
+:root {
+    /* Base Color Palette */
+    --color-background: #303030;
+    --color-text: #e0e0e0;
+    --color-accent: #ff9900; /* Customizable accent color (e.g., deep amber) */
+    --color-on-accent: #111;
+    --color-border: #444;
+
+    /* Sizing and Transition Variables */
+    --transition-duration: 0.3s;
+    --transition-timing: cubic-bezier(0.25, 0.8, 0.25, 1);
+    --hover-expand-amount: 1.1; /* Customization point: 1.1 = 10% larger */
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--color-background);
+    color: var(--color-text);
+    transition: background-color var(--transition-duration);
+    line-height: 1.6;
+}
+
+/* Global interactive element styling */
+.interactive-element {
+    cursor: pointer;
+    /* Base transition for smooth changes */
+    transition: all var(--transition-duration) var(--transition-timing);
+    display: inline-block; /* Necessary for proper transform/expansion */
+    will-change: transform, color; /* Optimization for smooth animation */
+}
+
+/* Implementing the specific hover requirement: color change and expansion */
+.interactive-element:hover {
+    /* 1. Custom color change using a variable */
+    filter: drop-shadow(0 0 2px var(--color-accent)); /* subtle glow/color emphasis */
+    color: var(--color-accent);
+
+    /* 2. Expand by a customizable amount */
+    transform: scale(var(--hover-expand-amount, 1.1));
+}
+
+/* Basic structural elements */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.section {
+    padding: 60px 0;
+    border-bottom: 1px solid var(--color-border);
+}
+
+h1, h2, h3 {
+    color: var(--color-text);
+    letter-spacing: 0.03em;
+    margin-bottom: 0.5em;
+}
+
+/* Example for a button/CTA to demonstrate the hover principle */
+.btn {
+    padding: 10px 20px;
+    border: 2px solid var(--color-accent);
+    background-color: transparent;
+    color: var(--color-accent);
+    transition: all var(--transition-duration);
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn:hover {
+    color: var(--color-on-accent);
+    background-color: var(--color-accent);
+    transform: scale(var(--hover-expand-amount, 1.05)); /* slightly less aggressive expansion for a button */
+}
+
+/* Focus state for accessibility */
+*:focus {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 2px;
+}
