@@ -1,11 +1,10 @@
-// Toggle navigation menu
+// Toggle navigation menu and hamburger animation
 function toggleMenu() {
-    var x = document.getElementsByClassName("nav-content")[0];
-    if (x.style.display === "inline-block") {
-        x.style.display = "none";
-    } else {
-        x.style.display = "inline-block";
-    }
+    var nav = document.querySelector(".nav");
+    var hamburger = document.querySelector(".hamburger");
+    
+    nav.classList.toggle("open");
+    hamburger.classList.toggle("change");
 }
 
 // Generate random hex color

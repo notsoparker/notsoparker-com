@@ -3,6 +3,11 @@
     src: url('fonts/GoogleSansFlex-VariableFont_wght.ttf') format('truetype');
 }
 
+@font-face {
+    font-family: 'Roboto Mono';
+    src: url('fonts/RobotoMono-VariableFont_wght.ttf') format('truetype');
+}
+
 :root {
     --title-colour: #303030;  
 }
@@ -41,39 +46,71 @@ header {
         display: flex;
         justify-content:space-between;
         align-items: center;
-        gap: 20px;
+        gap: 40px;
         padding-top: 100px;
         padding-right: 100px;
         width: fit-content;
     }
 
-    .nav-content {
-        font-family: 'Google Sans Flex', sans-serif;
-        color: var(--title-colour);
-        display: none;
-    }
+        .nav-content {
+            font-family: 'Roboto Mono', monospace;
+            color: var(--title-colour);
+            display: flex;
+            align-items: center;
+            opacity: 0;
+            transform: translateX(40px);
+            visibility: hidden;
+            max-width: 0;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .nav.open .nav-content {
+            opacity: 1;
+            transform: translateX(0);
+            visibility: visible;
+            max-width: 600px; 
+        }
 
         .nav-content a {
-            color: var(--title-colour);
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 24px;
-            padding: 30px;
-        }
+                color: var(--title-colour);
+                text-decoration: none;
+                font-weight: 600;
+                font-size: 20px;
+                padding: 40px;
+                white-space: nowrap;
+            }
 
-        .nav-content a:hover {
-            text-decoration: underline;
-        }
+            .nav-content a:hover {
+                text-decoration: underline;
+            }
 
-    .hamburger {
-        cursor: pointer;
+    .bar {
+        width: 36px;
+        height: 4px;
+        background-color: var(--title-colour);
+        margin: 8px 0;
+        transition: 0.4s;
+        border-radius: 2px;
     }
 
-        #bar {
-            width: 36px;
-            height: 4px;
-            background-color: var(--title-colour);
-            margin: 8px 0;
-            transition: 0.4s;
-            border-radius: 2px;
+    .hamburger {
+            cursor: pointer;
+            transition: transform 0.4s ease; 
         }
+
+            .hamburger.change {
+                transform: rotate(-360deg);
+            }
+
+                .hamburger.change .bar:nth-child(1) {
+                    transform: translateY(12px) rotate(45deg);
+                }
+
+                .hamburger.change .bar:nth-child(2) {
+                    opacity: 0;
+                }
+
+                .hamburger.change .bar:nth-child(3) {
+                    transform: translateY(-12px) rotate(-45deg);
+                }
