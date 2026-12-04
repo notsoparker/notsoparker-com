@@ -1,42 +1,31 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>notsoparker.com</title>
     <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
 
     <header>
 
-        <h1 class="title" style="padding-left: 100px;">
-            not<br>so<br>parker.
-        </h1>
+        <div class="title" id="hover-title">not<br>so<br>parker.</div>
 
-        <div class="nav" style="padding-right: 100px;">
+        <div class="nav">
 
-            <div id="about" class="nav-content">
+            <div class="nav-content">
                 <a href="about.html">about</a>
-            </div>
-
-            <div id="projects" class="nav-content">
                 <a href="projects.html">projects</a>
-            </div>
-
-            <div id="contact" class="nav-content">
                 <a href="contact.html">contact</a>
             </div>
 
-            <div id="hamburger" class="nav-content">
-                <div id="bar" class="icon"></div>
-                <div id="bar" class="icon"></div>
-                <div id="bar" class="icon"></div>
-            </div>
-
-            <div id="close" class="nav-content">
-                <div id="bar" class="icon"></div>
-                <div id="bar" class="icon"></div>
+            <div class="hamburger" onclick="toggleMenu()">
+                <div id="bar"></div>
+                <div id="bar"></div>
+                <div id="bar"></div>
             </div>
            
         </div>
@@ -51,4 +40,5 @@
 
     <script src="script.js"></script>
 </body>
+
 </html>

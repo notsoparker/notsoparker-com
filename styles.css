@@ -7,32 +7,73 @@
     --title-colour: #303030;  
 }
 
-.header {
+/* Header */
+header {
     display: flex;
-    align-items: center;
     justify-content: space-between;
+    align-items: flex-start;
+    width: 100%;
 }
 
-.title {
-    font-family: 'Google Sans Flex', sans-serif;
-    font-weight: 700;
-    font-size: 164px;
-    line-height: 0.75;
-    color: var(--title-colour);
-}
+    /* Title */
+    .title {
+        font-family: 'Google Sans Flex', sans-serif;
+        font-weight: 700;
+        font-size: 198px;
+        line-height: 0.75;
+        color: var(--title-colour);
+        padding-top: 100px;
+        padding-left: 100px;
+        width: fit-content;
+    }
 
-.nav {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 20px;
-}
+        .title .letter {
+        display: inline-block;
+        transition: transform 0.2s ease, color 0.2s ease;
+        }
 
-.icon {
-    width: 36px;
-    height: 4px;
-    background-color: var(--title-colour);
-    margin: 8px 0;
-    transition: 0.4s;
-    border-radius: 2px;
-}
+        .title .letter:hover {
+            transform: translateY(-15px); 
+        }
+
+    /* Navigation + Hamburger */
+    .nav {
+        display: flex;
+        justify-content:space-between;
+        align-items: center;
+        gap: 20px;
+        padding-top: 100px;
+        padding-right: 100px;
+        width: fit-content;
+    }
+
+    .nav-content {
+        font-family: 'Google Sans Flex', sans-serif;
+        color: var(--title-colour);
+        display: none;
+    }
+
+        .nav-content a {
+            color: var(--title-colour);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 24px;
+            padding: 30px;
+        }
+
+        .nav-content a:hover {
+            text-decoration: underline;
+        }
+
+    .hamburger {
+        cursor: pointer;
+    }
+
+        #bar {
+            width: 36px;
+            height: 4px;
+            background-color: var(--title-colour);
+            margin: 8px 0;
+            transition: 0.4s;
+            border-radius: 2px;
+        }
