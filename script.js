@@ -56,7 +56,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
 (() => {
-  const CARD_GAP = 14;         // Horizontal spacing between cards (px)
+  const CARD_GAP = 0;         // Horizontal spacing between cards (px)
   const LERP_FACTOR = 0.085;   // Lower = heavier glide/momentum, higher = snappier
   const DRAG_MULTIPLIER = 1.4; // Sensitivity when dragging
 
@@ -69,7 +69,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Placeholder business card generator (SVG Data URIs so no external network calls are needed)
   const PALETTES = [
-    { bg: "#878787", accent: "#e4e4e7", text: "#ffffff", sub: "#a1a1aa" }
+    { bg: "#048ba8", accent: "#e4e4e7", text: "#ffffff", sub: "#a1a1aa" },
+    { bg: "#70b77e", accent: "#e4e4e7", text: "#ffffff", sub: "#a1a1aa" },
+    { bg: "#bea7e5", accent: "#e4e4e7", text: "#ffffff", sub: "#a1a1aa" },
+    { bg: "#f29e4c", accent: "#e4e4e7", text: "#ffffff", sub: "#a1a1aa" },
+    { bg: "#ff495c", accent: "#e4e4e7", text: "#ffffff", sub: "#a1a1aa" }
   ];
 
   function createPlaceholderCardDataURI(rowIndex, cardIndex) {
@@ -77,9 +81,10 @@ document.addEventListener("DOMContentLoaded", () => {
     const cardNum = String(rowIndex * 10 + cardIndex + 1).padStart(2, "0");
 
     const svg = `
-    <svg xmlns="http://www.w3.org/2000/svg" width="560" height="320" viewBox="0 0 560 320">
-    </svg>
-    `.trim();
+          <svg xmlns="http://www.w3.org/2000/svg" width="560" height="320" viewBox="0 0 560 320">
+            <rect width="560" height="320" fill="${p.bg}" />
+          </svg>
+        `.trim();
 
     return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
   }

@@ -131,7 +131,7 @@ main {
         overflow: hidden;
         display: flex;
         flex-direction: column;
-        gap: 5px;
+        gap: 0px;
     }
 
         .carousel-row {
@@ -155,7 +155,7 @@ main {
             left: 0;
             width: 280px;
             height: 160px;
-            border-radius: 12px;
+            border-radius: 0px;
             overflow: hidden;
             background-color: #acacac;
             will-change: transform;
@@ -167,7 +167,7 @@ main {
             height: 100%;
             object-fit: cover;
             display: block;
-            border-radius: 12px;
+            border-radius: 0px;
             -webkit-user-drag: none;
             }
 
