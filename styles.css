@@ -182,3 +182,54 @@ main {
                 width: 210px;
             }
             }
+            
+    /* Bio */
+    .bio {
+        display: flex;
+        flex-direction: column;
+        text-align: left;
+        padding: 100px 300px;
+
+        @media (max-width: 640px) {
+            .bio {
+                padding: 0px 20px;
+            }
+        }
+    }
+    
+        .bio-heading {
+            font-family: 'Google Sans Flex', sans-serif;
+            font-weight: 700;
+            font-size: 52px;
+            line-height: 1.2;
+            color: var(--title-colour);
+        }
+
+        .bio-content {
+            font-family: 'Roboto Mono', monospace;
+            font-size: 20px;
+            font-weight: 400;
+            color: var(--title-colour);
+        }
+    
+    /* GitHub */
+    .github {
+            font-family: 'Roboto Mono', monospace;
+            font-size: 20px;
+            font-weight: 400;
+            color: var(--title-colour);
+            padding: 200px 300px;
+            text-align: center;
+            background-color: #f0f0f0;
+    }
+
+    /* Random Project */
+    .random-project {
+            font-family: 'Roboto Mono', monospace;
+            font-size: 20px;
+            font-weight: 400;
+            color: var(--title-colour);
+            padding: 200px 300px;
+            text-align: center;
+            background-color: #f4f4f4;
+    }

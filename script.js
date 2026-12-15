@@ -51,10 +51,6 @@ document.addEventListener("DOMContentLoaded", () => {
     wrapLetters(titleElement);
 });
 
-
-
-
-
 (() => {
   const CARD_GAP = 0;         // Horizontal spacing between cards (px)
   const LERP_FACTOR = 0.085;   // Lower = heavier glide/momentum, higher = snappier
