@@ -93,7 +93,7 @@ document.addEventListener("DOMContentLoaded", () => {
       this.itemsCount = config.itemsPerRow;
 
       this.cards = [];
-      this.cardWidth = 280;
+      this.cardWidth = 300;
       this.step = this.cardWidth + CARD_GAP;
       this.totalWidth = this.step * this.itemsCount;
 
